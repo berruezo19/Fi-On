@@ -76,7 +76,7 @@ const send = (res, code, body, type = "text/html; charset=utf-8", extra = {}) =>
 
 function loginPage(error = "", user = "") {
   return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entrar · Carátula hipoteca</title><meta name="robots" content="noindex">
+<title>Entrar · Carátula Fi-On</title><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ind:#10069f;--blue:#0915cd;--yel:#f1c400;--ink:#1b1640;--mut:#5d5a7a;--line:#d9d6f0}
@@ -125,7 +125,7 @@ http
     const p = url.pathname;
 
     if (p === "/healthz") return send(res, 200, "ok", "text/plain");
-    if (p === "/logo-azul.png" || p === "/logo-blanco.png")
+    if (p === "/logo-azul.png" || p === "/logo-blanco.png" || p === "/favicon.png" || p === "/apple-touch-icon.png")
       return send(res, 200, fs.readFileSync(path.join(DIR, p.slice(1))), "image/png", { "Cache-Control": "public, max-age=86400" });
 
     if (p === "/login" && req.method === "POST") {
