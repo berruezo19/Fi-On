@@ -115,11 +115,25 @@ input:focus,textarea:focus{outline:none;border-bottom-color:var(--acc);backgroun
 #msg{background:#fff;color:var(--mut);border-bottom:1px solid var(--line);font-weight:500}
 #pv{background:linear-gradient(160deg,var(--soft),#e4e1fa)}
 #pv canvas{border-radius:6px;box-shadow:0 14px 40px rgba(16,6,159,.18)}
+
+/* Cabecera azul eléctrico */
+header{background:#0915cd;color:#fff;border-bottom:4px solid var(--acc2);box-shadow:0 4px 18px rgba(9,21,205,.25)}
+h1{color:#fff}
+header p{color:rgba(255,255,255,.85)}
+header .acts span{color:rgba(255,255,255,.85)!important}
+header .acts a{color:#fff!important;border:1.5px solid rgba(255,255,255,.6)!important}
+header .acts a:hover{background:rgba(255,255,255,.12)}
+button.ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid transparent}
+button.ghost:hover{border-color:#fff;background:rgba(255,255,255,.2)}
+#dl{background:var(--acc2);color:var(--acc);box-shadow:none}
+#dl:hover{background:#ffd21f}
+.wrap{height:calc(100% - 72px)}
+@media(max-width:1000px){.wrap{height:auto}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><img src="logo-azul.png" alt="Fi·On" width="144" height="38"><i></i><div><h1>Carátula hipoteca</h1><p>Rellena los datos y descarga la carátula en PDF con el formato original.</p></div></div>
+  <div class="brand"><img src="logo-blanco.png" alt="Fi·On" width="146" height="38"><i></i><div><h1>Carátula hipoteca</h1><p>Rellena los datos y descarga la carátula en PDF con el formato original.</p></div></div>
   <div class="acts">
     <button id="nuevo" class="ghost" type="button">Nuevo cliente</button>
     <button id="ej" class="ghost" type="button">Datos de ejemplo</button>
