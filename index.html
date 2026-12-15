@@ -58,65 +58,68 @@ input{width:100%;font:16px system-ui,sans-serif;padding:8px 10px;border:1.5px so
 .txt button{background:var(--acc);color:#fff;margin-top:8px}
 #tres{font-size:14px;margin:8px 0 0}
 
-/* Estilo Fi-On */
-:root{--acc:#10069f;--acc2:#f1c400;--blue:#0915cd;--bg:light-dark(#fff,#0b0838);--card:light-dark(#f4f3fc,#15114a);--line:light-dark(#d9d6f0,#2f2a78);--ink:light-dark(#1b1640,#efeefa);--mut:light-dark(#5d5a7a,#b3b0d6);--head:light-dark(#10069f,#f1c400)}
-body{font-family:Roboto,system-ui,sans-serif}
+/* Estilo Fi-On: tarjetas */
+:root{color-scheme:light;--acc:#10069f;--acc2:#f1c400;--blue:#0915cd;--bg:#fff;--card:#fff;--soft:#f4f3fc;--ink:#1b1640;--mut:#625f80;--line:#e3e1f3;--head:#10069f}
+body{font-family:Roboto,system-ui,sans-serif;background:var(--soft)}
 button,input,textarea{font-family:Roboto,system-ui,sans-serif!important}
-header{background:linear-gradient(115deg,#10069f 55%,#0915cd);border-bottom:4px solid var(--acc2);position:relative;overflow:hidden}
-header::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:180px;border:14px solid var(--acc2);border-radius:50%;border-left-color:transparent;border-bottom-color:transparent;opacity:.9;pointer-events:none}
-header>*{position:relative;z-index:1}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 2px 14px rgba(16,6,159,.06);padding:12px max(2vw,16px)}
 .brand{display:flex;align-items:center;gap:16px}
-.brand img{height:36px;width:auto;display:block;flex:none}@media(max-width:600px){header p{display:none}.brand img{height:28px}}
-.brand i{width:1px;align-self:stretch;background:rgba(255,255,255,.35)}
-h1{font-family:"Yeseva One",Georgia,serif;font-weight:400;letter-spacing:.01em}
+.brand img{height:38px;width:auto;display:block;flex:none}
+.brand i{width:3px;align-self:stretch;border-radius:3px;background:var(--acc2)}
+h1{font-family:"Yeseva One",Georgia,serif;font-weight:400;color:var(--acc);font-size:clamp(22px,2.6vw,28px)}
+header p{color:var(--mut);opacity:1}
+header .acts{align-items:center}
 header .acts button,header .acts a{border-radius:30px!important}
-#dl{background:var(--acc2);color:#10069f;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding:0 24px}
-#dl:hover{background:#ffd21f}
-button.ghost:hover{background:rgba(255,255,255,.12)}
-.wrap{height:calc(100% - 82px)}
-h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:17px;letter-spacing:.02em;border-radius:12px;padding:9px;background:var(--acc);color:#fff;box-shadow:inset 0 -3px 0 var(--acc2)}
-nav a{border:1.5px solid transparent}
-nav a:hover{border-color:var(--acc);color:var(--head)}
-input:focus,textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px light-dark(rgba(16,6,159,.15),rgba(241,196,0,.3))}
-.chip{border-radius:30px}
-.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
-.tabs button{border-radius:30px}
-.tabs button[aria-selected=true]{background:var(--acc2);border-color:var(--acc2);color:#10069f}
-.txt{background:var(--bg);border:2px solid var(--acc2);border-radius:16px}
-.cli{border-radius:16px;border:1.5px solid var(--line)}
-.txt summary,.cli summary{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:19px;color:var(--head)}
-.cli summary small{font-family:Roboto,sans-serif}
-.txt textarea{border-radius:12px}
-.cbar button,.crow button,.txt button{border-radius:30px;padding:0 18px}
-#tparse{background:var(--acc2);color:#10069f;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
-#csave{background:var(--acc)}
-.crow.on{background:light-dark(#ebe9fb,#211b66);border-radius:10px}
-.pv{background:linear-gradient(160deg,#10069f,#0915cd)}
-#pv{background:transparent}
-#pv canvas{border-radius:4px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
-#msg{background:rgba(0,0,0,.25);color:#fff}
+header .acts span{color:var(--mut)!important;opacity:1!important}
+header .acts a{color:var(--acc)!important;border:1.5px solid var(--line)!important}
+button.ghost{background:var(--soft);color:var(--acc);border:1.5px solid transparent}
+button.ghost:hover{border-color:var(--acc)}
+#dl{background:var(--acc);color:#fff;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding:0 24px;box-shadow:inset 0 -3px 0 var(--acc2)}
+#dl:hover{background:var(--blue)}
+.wrap{height:calc(100% - 68px)}
+@media(max-width:600px){header p{display:none}.brand img{height:28px}.txt::after{display:none}}
 @media(max-width:1000px){.wrap{height:auto}}
-
-/* Fondo blanco + cuadros azul fuerte */
-:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#1b1640;--mut:#5d5a7a;--line:#d9d6f0;--head:#10069f}
-.form,nav{background:#fff}
-.txt,.cli{background:#10069f;border:0;border-radius:16px;color:#fff;box-shadow:0 10px 28px rgba(16,6,159,.18)}
-.txt summary,.cli summary{color:#f1c400}
-.txt .note,.cli .note,#cur,.cli summary small,#tres,.crow span{color:rgba(255,255,255,.8)}
-#tres b{color:#f1c400}
-.txt textarea,.cbar input[type=search]{background:#fff;color:#1b1640;border-color:transparent}
-#tparse,#csave,.crow button:not(.sec){background:#f1c400;color:#10069f;font-weight:700}
-.cbar button.sec,.crow button.sec{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
-#clist,.crow{border-color:rgba(255,255,255,.2)}
-.crow b{color:#fff}
-.crow.on{background:rgba(255,255,255,.12)}
-.crow button[disabled]{opacity:.85;background:#fff;color:#10069f}
-h2{color:#f1c400}
+.form{background:var(--soft);padding:16px max(2vw,16px) 60px;counter-reset:sec}
+nav{background:var(--soft);border:0;top:-16px;padding:14px 0 10px}
+nav a{background:#fff;color:var(--acc);font-weight:500;border:1.5px solid var(--line);border-radius:30px;padding:7px 14px}
+nav a:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sec{background:#fff;border-radius:18px;padding:6px 20px 22px;margin:14px 0;box-shadow:0 6px 20px rgba(16,6,159,.06);border:1px solid var(--line)}
+h2{counter-increment:sec;display:flex;align-items:center;gap:12px;background:none;color:var(--acc);font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:20px;text-align:left;padding:14px 0 12px;margin:0 0 14px;border-radius:0;border-bottom:2px solid var(--soft);box-shadow:none;letter-spacing:.01em}
+h2::before{content:counter(sec);flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc2);color:var(--acc);display:grid;place-items:center;font:700 16px Roboto,sans-serif}
+.f label,.cg>span{color:var(--mut);font-weight:500;font-size:13px}
+input{background:var(--soft);border:0;border-bottom:2px solid transparent;border-radius:10px;padding:10px 12px;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--acc);background:#fff;box-shadow:0 0 0 2px var(--line)}
+.chip{border-radius:30px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.chip:hover{border-color:var(--acc)}
+.chip[aria-pressed=true]{background:var(--acc2);border-color:var(--acc2);color:var(--acc);font-weight:700}
+.tabs button{border-radius:30px;background:var(--soft);border:1.5px solid transparent;color:var(--acc)}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.txt{position:relative;overflow:hidden;background:linear-gradient(135deg,#10069f 60%,#0915cd);color:#fff;border:0;border-radius:20px;padding:16px 20px;box-shadow:0 12px 30px rgba(16,6,159,.22)}
+.txt::after{content:"";position:absolute;right:-150px;bottom:-130px;width:300px;height:190px;border:16px solid var(--acc2);border-radius:50%;border-right-color:transparent;border-top-color:transparent;pointer-events:none;opacity:.95}
+.txt>*{position:relative;z-index:1}
+.txt summary{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:21px;color:#fff}
+.txt textarea{background:#fff;color:var(--ink);border:0;border-radius:14px}
+.txt .note,#tres{color:rgba(255,255,255,.85)}
+#tres b{color:var(--acc2)}
+#tparse{background:var(--acc2);color:var(--acc);text-transform:uppercase;letter-spacing:.05em;font-weight:700;border-radius:30px;padding:0 22px}
+.cli{background:#fff;border:1px solid var(--line);border-left:6px solid var(--acc2);border-radius:18px;padding:14px 18px;box-shadow:0 6px 20px rgba(16,6,159,.06)}
+.cli summary{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:20px;color:var(--acc)}
+.cli summary small{font-family:Roboto,sans-serif;background:var(--acc2);color:var(--acc);border-radius:20px;padding:0 9px;font-weight:700}
+.cli summary small:empty{display:none}
+.cbar button,.crow button{border-radius:30px;padding:0 18px;background:var(--acc);color:#fff}
+.cbar button.sec,.crow button.sec{background:#fff;color:var(--acc);border:1.5px solid var(--line)}
+.cbar input[type=search]{background:var(--soft)}
+.crow.on{background:var(--soft);border-radius:12px}
+.crow button[disabled]{background:var(--acc2);color:var(--acc)}
+.pv{background:#fff;border-left:1px solid var(--line)}
+#msg{background:#fff;color:var(--mut);border-bottom:1px solid var(--line);font-weight:500}
+#pv{background:linear-gradient(160deg,var(--soft),#e4e1fa)}
+#pv canvas{border-radius:6px;box-shadow:0 14px 40px rgba(16,6,159,.18)}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><img src="logo-blanco.png" alt="Fi·On" width="138" height="36"><i></i><div><h1>Carátula hipoteca</h1><p>Rellena los datos y descarga la carátula en PDF con el formato original.</p></div></div>
+  <div class="brand"><img src="logo-azul.png" alt="Fi·On" width="144" height="38"><i></i><div><h1>Carátula hipoteca</h1><p>Rellena los datos y descarga la carátula en PDF con el formato original.</p></div></div>
   <div class="acts">
     <button id="nuevo" class="ghost" type="button">Nuevo cliente</button>
     <button id="ej" class="ghost" type="button">Datos de ejemplo</button>
@@ -244,7 +247,7 @@ function draw(){
     let body;
     if(s.items)body=`<div class="g">${s.items.map(fld).join("")}</div>`;
     else{const i=tab[s.id];body=`<div class="tabs" role="tablist">${PN.map((n,j)=>`<button type="button" role="tab" data-tab="${s.id}" data-i="${j}" aria-selected="${j===i}">${n}${j&&D["p"+j+"_nombre"]?": "+esc(D["p"+j+"_nombre"]):""}</button>`).join("")}</div><div class="g">${s.per(i).map(fld).join("")}</div>`}
-    return `<h2 id="${s.id}">${s.title}</h2>${body}`}).join("");
+    return `<section class="sec"><h2 id="${s.id}">${s.title}</h2>${body}</section>`}).join("");
   document.getElementById("form").scrollTop=pos;
 }
 // --- PDF ---
