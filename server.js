@@ -77,22 +77,35 @@ const send = (res, code, body, type = "text/html; charset=utf-8", extra = {}) =>
 function loginPage(error = "", user = "") {
   return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entrar · Carátula hipoteca</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f2f4fa,#0d1020);--card:light-dark(#fff,#161a30);--ink:light-dark(#10142a,#eef0fa);--mut:light-dark(#5b6075,#a9aec4);--line:light-dark(#d5d8e4,#2c3150);--acc:#0b2fd8}
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-rows:auto 1fr}
-header{background:var(--acc);color:#fff;padding:16px max(4vw,16px)}h1{margin:0;font-size:26px}
-main{display:grid;place-items:center;padding:24px 16px}
-form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;width:100%;max-width:380px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-h2{margin:0 0 18px;font-size:22px}label{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
-input{width:100%;font:16px system-ui,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
-input:focus-visible,button:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
-button{width:100%;margin-top:22px;min-height:46px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:600 16px system-ui,sans-serif;cursor:pointer}
-.err{background:#fde8e8;color:#9b1c1c;border-radius:8px;padding:10px 12px;font-size:14px;margin:0 0 6px}
+:root{--ind:#10069f;--blue:#0915cd;--yel:#f1c400;--ink:#1b1640;--mut:#5d5a7a;--line:#d9d6f0}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font:16px/1.5 Roboto,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff 0%,#fff 30%,#b9b4ec 62%,var(--ind) 100%);min-height:100vh;display:grid;grid-template-rows:auto 1fr;overflow-x:hidden;position:relative}
+svg.rib{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header{position:relative;z-index:1;padding:22px max(5vw,16px);display:flex;align-items:center}
+header img{height:44px;width:auto}
+main{position:relative;z-index:1;display:grid;place-items:center;padding:16px 16px 48px}
+form{background:#fff;border-radius:22px;padding:34px 30px 30px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(16,6,159,.25);border-top:6px solid var(--yel)}
+h1{font:400 clamp(28px,5vw,36px)/1.1 "Yeseva One",Georgia,serif;color:var(--ind);margin:0 0 6px}
+h1 span{color:var(--yel)}
+.sub{color:var(--mut);margin:0 0 18px}
+label{display:block;font-weight:500;font-size:14px;margin:16px 0 5px}
+input{width:100%;font:16px Roboto,system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus{outline:none;border-color:var(--ind);box-shadow:0 0 0 3px rgba(16,6,159,.15)}
+button{width:100%;margin-top:26px;min-height:50px;border:0;border-radius:30px;background:var(--yel);color:var(--ind);font:700 15px Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+button:hover{background:#ffd21f}button:focus-visible{outline:3px solid var(--ind);outline-offset:3px}
+.err{background:#fde8e8;color:#9b1c1c;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 4px}
 </style></head><body>
-<header><h1>Carátula hipoteca</h1></header>
+<svg class="rib" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M-60 620 C 220 420, 380 900, 640 640 S 980 180, 1260 300" fill="none" stroke="#0915cd" stroke-width="34" stroke-linecap="round"/>
+<path d="M820 -40 C 900 160, 1080 120, 1260 220" fill="none" stroke="#f1c400" stroke-width="30" stroke-linecap="round"/>
+<path d="M-40 140 C 120 60, 200 220, 330 120" fill="none" stroke="#f1c400" stroke-width="20" stroke-linecap="round" opacity=".9"/>
+</svg>
+<header><img src="/logo-azul.png" alt="Fi·On" width="166" height="44"></header>
 <main><form method="post" action="/login">
-<h2>Iniciar sesión</h2>
+<h1>Carátula <span>hipoteca</span></h1>
+<p class="sub">Inicia sesión para continuar.</p>
 ${error ? `<p class="err" role="alert">${esc(error)}</p>` : ""}
 <label for="u">Usuario</label><input id="u" name="u" autocomplete="username" required value="${esc(user)}" autofocus>
 <label for="p">Contraseña</label><input id="p" name="p" type="password" autocomplete="current-password" required>
@@ -102,7 +115,7 @@ ${error ? `<p class="err" role="alert">${esc(error)}</p>` : ""}
 
 function appPage(user) {
   const html = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
-  const bar = `<span style="align-self:center;font-size:14px;opacity:.9">${esc(user)}</span><a href="/logout" style="display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:8px;border:1.5px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-weight:600">Salir</a>`;
+  const bar = `<span style="align-self:center;font-size:14px;opacity:.9">${esc(user)}</span><a href="/logout" style="display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:30px;border:1.5px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-weight:600">Salir</a>`;
   return html.replace('<div class="acts">', '<div class="acts">' + bar);
 }
 
@@ -112,6 +125,8 @@ http
     const p = url.pathname;
 
     if (p === "/healthz") return send(res, 200, "ok", "text/plain");
+    if (p === "/logo-azul.png" || p === "/logo-blanco.png")
+      return send(res, 200, fs.readFileSync(path.join(DIR, p.slice(1))), "image/png", { "Cache-Control": "public, max-age=86400" });
 
     if (p === "/login" && req.method === "POST") {
       let body = "";

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carátula hipoteca</title>
 <meta name="claude:search" content="Herramienta para rellenar una carátula de solicitud de préstamo hipotecario con los datos de la operación, los titulares, el empleo, los ingresos y el inmueble, y descargarla en PDF. Formulario por apartados a la izquierda y vista previa del PDF a la derecha. Guarda varios clientes, los busca y los vuelve a cargar, con copia de seguridad.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1020);--ink:light-dark(#10142a,#eef0fa);--mut:light-dark(#5b6075,#a9aec4);--line:light-dark(#d5d8e4,#2c3150);--card:light-dark(#f2f4fa,#161a30);--acc:#0b2fd8;--acc2:#ffb000}
 *{box-sizing:border-box;min-width:0}
@@ -56,11 +57,50 @@ input{width:100%;font:16px system-ui,sans-serif;padding:8px 10px;border:1.5px so
 .txt textarea{width:100%;min-height:150px;font:15px/1.45 system-ui,sans-serif;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:8px;resize:vertical}
 .txt button{background:var(--acc);color:#fff;margin-top:8px}
 #tres{font-size:14px;margin:8px 0 0}
+
+/* Estilo Fi-On */
+:root{--acc:#10069f;--acc2:#f1c400;--blue:#0915cd;--bg:light-dark(#fff,#0b0838);--card:light-dark(#f4f3fc,#15114a);--line:light-dark(#d9d6f0,#2f2a78);--ink:light-dark(#1b1640,#efeefa);--mut:light-dark(#5d5a7a,#b3b0d6);--head:light-dark(#10069f,#f1c400)}
+body{font-family:Roboto,system-ui,sans-serif}
+button,input,textarea{font-family:Roboto,system-ui,sans-serif!important}
+header{background:linear-gradient(115deg,#10069f 55%,#0915cd);border-bottom:4px solid var(--acc2);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:180px;border:14px solid var(--acc2);border-radius:50%;border-left-color:transparent;border-bottom-color:transparent;opacity:.9;pointer-events:none}
+header>*{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img{height:36px;width:auto;display:block;flex:none}@media(max-width:600px){header p{display:none}.brand img{height:28px}}
+.brand i{width:1px;align-self:stretch;background:rgba(255,255,255,.35)}
+h1{font-family:"Yeseva One",Georgia,serif;font-weight:400;letter-spacing:.01em}
+header .acts button,header .acts a{border-radius:30px!important}
+#dl{background:var(--acc2);color:#10069f;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding:0 24px}
+#dl:hover{background:#ffd21f}
+button.ghost:hover{background:rgba(255,255,255,.12)}
+.wrap{height:calc(100% - 82px)}
+h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:17px;letter-spacing:.02em;border-radius:12px;padding:9px;background:var(--acc);color:#fff;box-shadow:inset 0 -3px 0 var(--acc2)}
+nav a{border:1.5px solid transparent}
+nav a:hover{border-color:var(--acc);color:var(--head)}
+input:focus,textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px light-dark(rgba(16,6,159,.15),rgba(241,196,0,.3))}
+.chip{border-radius:30px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.tabs button{border-radius:30px}
+.tabs button[aria-selected=true]{background:var(--acc2);border-color:var(--acc2);color:#10069f}
+.txt{background:var(--bg);border:2px solid var(--acc2);border-radius:16px}
+.cli{border-radius:16px;border:1.5px solid var(--line)}
+.txt summary,.cli summary{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:19px;color:var(--head)}
+.cli summary small{font-family:Roboto,sans-serif}
+.txt textarea{border-radius:12px}
+.cbar button,.crow button,.txt button{border-radius:30px;padding:0 18px}
+#tparse{background:var(--acc2);color:#10069f;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+#csave{background:var(--acc)}
+.crow.on{background:light-dark(#ebe9fb,#211b66);border-radius:10px}
+.pv{background:linear-gradient(160deg,#10069f,#0915cd)}
+#pv{background:transparent}
+#pv canvas{border-radius:4px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+#msg{background:rgba(0,0,0,.25);color:#fff}
+@media(max-width:1000px){.wrap{height:auto}}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>Carátula hipoteca</h1><p>Rellena los datos y descarga la carátula en PDF con el formato original.</p></div>
+  <div class="brand"><img src="logo-blanco.png" alt="Fi·On" width="138" height="36"><i></i><div><h1>Carátula hipoteca</h1><p>Rellena los datos y descarga la carátula en PDF con el formato original.</p></div></div>
   <div class="acts">
     <button id="nuevo" class="ghost" type="button">Nuevo cliente</button>
     <button id="ej" class="ghost" type="button">Datos de ejemplo</button>
