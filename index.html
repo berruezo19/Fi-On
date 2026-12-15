@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carátula hipoteca</title>
+<meta name="claude:search" content="Herramienta para rellenar una carátula de solicitud de préstamo hipotecario con los datos de la operación, los titulares, el empleo, los ingresos y el inmueble, y descargarla en PDF. Formulario por apartados a la izquierda y vista previa del PDF a la derecha. Guarda varios clientes, los busca y los vuelve a cargar, con copia de seguridad.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1020);--ink:light-dark(#10142a,#eef0fa);--mut:light-dark(#5b6075,#a9aec4);--line:light-dark(#d5d8e4,#2c3150);--card:light-dark(#f2f4fa,#161a30);--acc:#0b2fd8;--acc2:#ffb000}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--acc);color:#fff;padding:14px max(2vw,16px);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.1}
+header p{margin:2px 0 0;opacity:.85;font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 15px system-ui,sans-serif;min-height:42px;padding:0 16px;border-radius:8px;border:0;background:#fff;color:var(--acc);cursor:pointer}
+button.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:calc(100% - 74px)}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr);height:auto}#pv{height:90vh}}
+.form{overflow:auto;padding:12px max(2vw,16px) 60px}
+nav{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:-12px;background:var(--bg);padding:12px 0 10px;z-index:2;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:20px;background:var(--card)}
+h2{background:var(--acc);color:#fff;font-size:14px;letter-spacing:.02em;text-align:center;padding:6px;margin:22px 0 12px;border-radius:4px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px 12px}
+.f label,.cg>span{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:3px}
+input{width:100%;font:16px system-ui,sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink)}
+.cg{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;min-height:36px;padding:0 14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.tabs button[aria-selected=true]{background:var(--acc2);border-color:var(--acc2);color:#10142a}
+.pv{background:#525659;display:flex;flex-direction:column}
+#pv{flex:1;overflow:auto;padding:12px;background:#525659}#pv canvas{display:block;width:100%;max-width:900px;margin:auto;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#msg{padding:6px 12px;color:#fff;font-size:14px;min-height:30px;background:#3a3d40}
+.note{font-size:13px;color:var(--mut)}
+.cli{background:var(--card);border-radius:10px;padding:12px 14px;margin-top:12px}
+.cli summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center;gap:8px}
+.cli summary small{font-weight:500;color:var(--mut)}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.cbar button,.crow button{background:var(--acc);color:#fff;min-height:38px;font-size:14px}
+.cbar button.sec,.crow button.sec{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.cbar input[type=search]{flex:1 1 200px}
+#clist{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto;border-top:1px solid var(--line)}
+.crow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.crow div{flex:1 1 180px}
+.crow b{display:block}.crow span{font-size:13px;color:var(--mut)}
+.crow.on{background:light-dark(#e6ebff,#1f2650);margin:0 -8px;padding:8px}
+.crow button.del[data-ok]{background:#c62828;color:#fff;border-color:#c62828}
+#cur{font-size:13px;color:var(--mut);margin:0}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Carátula hipoteca</h1><p>Rellena los datos y descarga la carátula en PDF con el formato original.</p></div>
+  <div class="acts">
+    <button id="nuevo" class="ghost" type="button">Nuevo cliente</button>
+    <button id="ej" class="ghost" type="button">Datos de ejemplo</button>
+    <button id="dl" type="button">Descargar PDF</button>
+  </div>
+</header>
+<div class="wrap">
+  <div class="form" id="form">
+    <details class="cli" id="cli" open>
+      <summary>Clientes guardados <small id="ccount"></small></summary>
+      <p id="cur"></p>
+      <div class="cbar">
+        <button id="csave" type="button">Guardar cliente</button>
+        <input id="csearch" type="search" placeholder="Buscar por nombre, NIF o teléfono" aria-label="Buscar cliente">
+      </div>
+      <ul id="clist"></ul>
+      <div class="cbar">
+        <button id="cexp" class="sec" type="button">Exportar copia de seguridad</button>
+        <button id="cimp" class="sec" type="button">Importar copia</button>
+        <input id="cfile" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p class="note">Una vez guardado, cada cambio del cliente abierto se guarda solo. Los clientes se quedan en este navegador: haz de vez en cuando una copia de seguridad, que también sirve para pasarlos a otro ordenador.</p>
+    </details>
+    <nav>
+      <a href="#s-op">Operación</a><a href="#s-pers">Personales</a><a href="#s-emp">Empleo</a><a href="#s-eco">Económicos</a><a href="#s-inm">Inmueble</a>
+    </nav>
+    <div id="fields"></div>
+    <p class="note">Todo se guarda solo en este navegador mientras trabajas. Pulsa «Nuevo cliente» para empezar de cero.</p>
+  </div>
+  <div class="pv">
+    <div id="msg">Generando vista previa…</div>
+    <div id="pv" aria-label="Vista previa del PDF"></div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+{
+const H=841.92;
+// --- Definición de campos y posiciones en el PDF (puntos, y = línea base medida desde arriba) ---
+const T=(k,l,x,y,w,o={})=>({t:"t",k,l,x,y,w,...o});
+const C=(k,l,opts,o={})=>({t:"c",k,l,opts,...o}); // opts: [label, x, top, size]
+const PX=[108,264,431],PW=[148,159,141];   // columnas datos personales
+const EX=[143,285,431],EW=[138,142,141];   // columnas empleo / económicos
+const S=[];
+S.push({id:"s-op",title:"DATOS DE LA OPERACIÓN",items:[
+  T("fecha","Fecha",117,24.5,95,{type:"date"}),
+  T("colab","Colaborador",117,36,95),
+  T("colabNom","Nombre (colaborador)",258,36,117),
+  T("contacto","Persona de contacto",117,48.3,95),
+  T("contactoTel","Teléfono (contacto)",258,48.3,117),
+  C("destOp","Destino",[["1ª Vivienda",68.9,69.6,15],["2ª Residencia",68.9,86.9,15],["Otros",68.9,104.2,15]]),
+  T("valor","Valor estimado inmueble",215,101.5,66),
+  T("importe","Importe compraventa",215,120,66),
+  T("plazo","Plazo en meses",352,77,50),
+  T("indice","Índice referencia",355,89,47),
+  T("dif","Diferencial (si aplica)",367,101,35),
+  T("comision","Comisión de apertura",371,113,31),
+  T("plazoFijo","Plazo inicial tipo fijo",366,125.5,36),
+  T("cvHipoteca","El inmueble de la CV es el que se hipotecará",411,89.5,160),
+  C("doble","Doble garantía",[["Sí",409.1,106,15],["No",432.8,106,15],["VPO",460.3,106,15]])
+]});
+const P=[["nombre","Nombre",174],["ap1","1er apellido",188.3],["ap2","2º apellido",202.7],["nif","NIF",217],["fnac","Fecha nacimiento",231.2,"date"],["lnac","Lugar nacimiento",245.6],["nacion","Nacionalidad",259.9],["dom","Domicilio",278.3],["cp","CP + Población",292.7],["anios","Años residencia",307],["tel","Teléfono",321.4],["ecivil","Estado civil",336.3]];
+const REG=[[[106.1,342.3,7],[165.0,342.3,7]],[[262,342.3,9],[328.9,342.3,9]],[[429.2,342.3,9],[495.2,342.3,9]]];
+const ROL=[null,[[291.6,151.6,8],[357.7,151.6,8]],[[429.2,152.4,7],[507.3,151.6,8]]];
+const HIJ=[[147,211],[292,362],[459,527]];
+const TT=[[[141.5,406.6],[199.1,406.6],[141.5,417.3],[196.1,417.3]],[[283.2,406.6],[339.1,406.6],[283.2,417.3],[339.2,417.3]],[[429.2,406.6],[485,406.6],[429.2,417.3],[484.7,417.3]]];
+const E=[["antig","Antigüedad empleo actual",437.3],["activ","Actividad empresa",451.6],["puesto","Puesto en empresa",466],["empresa","Nombre empresa",480.3],["edom","Domicilio empresa",494.7],["ecp","CP + Población",509],["eprov","Provincia",523.4],["epais","País",537.7]];
+const EC=[["ingFijos","Ingresos fijos mes",571],["ingVar","Ingresos var. mes",585.4],["pCred","Pagos créditos/préstamos",599.7],["pAlq","Pagos alquiler",614.1],["vOtros","Valor otros inmuebles",628.4],["pdte","Pdte. pago otros inm.",642.8],["oPagos","Otros pagos",657.1],["resAct","Res. actual (Prop/Alq)",671.5],["vViv","Valor vivienda actual",685.8]];
+const persona=i=>{const it=[];
+  if(i>0)it.push(C(`p${i}_rol`,"Interviene como",[["Segundo titular",...ROL[i][0]],["Avalista",...ROL[i][1]]]));
+  for(const[k,l,y,ty]of P)it.push(T(`p${i}_${k}`,l,PX[i],y,PW[i],{type:ty}));
+  it.push(C(`p${i}_reg`,"Régimen matrimonial",[["Gananciales",...REG[i][0]],["Separación de bienes",...REG[i][1]]]));
+  it.push(T(`p${i}_hijos`,"Nº hijos a cargo",HIJ[i][0],367,16),T(`p${i}_adultos`,"Nº adultos a cargo",HIJ[i][1],367,16));
+  if(i>0)it.push(T(`p${i}_rel`,"Relación con 1er titular",PX[i],381,PW[i]));
+  return it};
+const empleo=i=>[C(`p${i}_tt`,"Tipo de trabajo",["Fijo","Autónomo","Temporal","Otros"].map((l,j)=>[l,TT[i][j][0],TT[i][j][1],9])),...E.map(([k,l,y])=>T(`p${i}_${k}`,l,EX[i],y,EW[i]))];
+const eco=i=>EC.map(([k,l,y])=>T(`p${i}_${k}`,l,EX[i],y,EW[i]));
+const PN=["Primer titular","Persona 2","Persona 3"];
+S.push({id:"s-pers",title:"DATOS PERSONALES",per:persona});
+S.push({id:"s-emp",title:"DATOS LABORALES",per:empleo});
+S.push({id:"s-eco",title:"DATOS ECONÓMICOS",per:eco});
+S.push({id:"s-inm",title:"DATOS DEL INMUEBLE A HIPOTECAR",items:[
+  C("iDest","Destino",[["Propio",141.5,711.7,9],["Alquiler",195.6,711.7,9],["Otro",245,711.7,9]]),
+  T("entregada","Cantidad entregada a cuenta (€)",448,719,74),
+  C("iTipo","Tipo inmueble",[["Piso",141.5,724.3,9],["Chalet",195.4,724.3,9],["Adosado",245.4,724.3,9]]),
+  C("iEstado","Estado",[["Nuevo",141.5,734.6,9],["VPO",195.9,734.6,9],["Usado",245.1,734.6,9]]),
+  T("supEdif","Superficie edificada (m²)",428,731.4,24),
+  T("solar","Solar (m²)",490,731.4,26),
+  T("anioC","Año construcción",416,741.8,42),
+  T("vendedor","Vendedor",143,754.6,138),
+  T("vendTel","Teléfono vendedor",378,754.6,194),
+  T("registro","Registro de la propiedad",143,769,138),
+  T("regProv","Nº y provincia",378,769,194),
+  T("tomo","Tomo",94,783.3,44),T("libro","Libro",187,783.3,44),T("folio","Folio",279,783.3,44),T("finca","Finca Nº",388,783.3,184)
+]});
+const ALL=[];for(const s of S){if(s.items)ALL.push(...s.items);else for(let i=0;i<3;i++)ALL.push(...s.per(i))}
+// --- Estado ---
+const LS="caratula_draft_v1";
+let D={};try{D=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){}
+const LSC="caratula_clientes_v1",LSU="caratula_actual_v1";
+let CL={},CUR=null;
+try{CL=JSON.parse(localStorage.getItem(LSC)||"{}")||{};CUR=localStorage.getItem(LSU)||null}catch(e){}
+if(CUR&&!CL[CUR])CUR=null;
+const saveCL=()=>{try{localStorage.setItem(LSC,JSON.stringify(CL));CUR?localStorage.setItem(LSU,CUR):localStorage.removeItem(LSU)}catch(e){msg("No se pudo guardar en el navegador: "+e.message)}};
+let lt=null;
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}
+  if(CUR&&CL[CUR]){CL[CUR].data={...D};CL[CUR].upd=Date.now();saveCL();clearTimeout(lt);lt=setTimeout(list,400)}};
+let tab={"s-pers":0,"s-emp":0,"s-eco":0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fld=f=>f.t==="t"
+  ?`<div class="f"><label for="i_${f.k}">${esc(f.l)}</label><input id="i_${f.k}" data-k="${f.k}" type="${f.type||"text"}" value="${esc(D[f.k]||"")}"></div>`
+  :`<div class="cg"><span>${esc(f.l)}</span><div class="chips">${f.opts.map(o=>`<button type="button" class="chip" data-k="${f.k}" data-v="${esc(o[0])}" aria-pressed="${D[f.k]===o[0]}">${esc(o[0])}</button>`).join("")}</div></div>`;
+function draw(){
+  const pos=document.getElementById("form").scrollTop;
+  document.getElementById("fields").innerHTML=S.map(s=>{
+    let body;
+    if(s.items)body=`<div class="g">${s.items.map(fld).join("")}</div>`;
+    else{const i=tab[s.id];body=`<div class="tabs" role="tablist">${PN.map((n,j)=>`<button type="button" role="tab" data-tab="${s.id}" data-i="${j}" aria-selected="${j===i}">${n}${j&&D["p"+j+"_nombre"]?": "+esc(D["p"+j+"_nombre"]):""}</button>`).join("")}</div><div class="g">${s.per(i).map(fld).join("")}</div>`}
+    return `<h2 id="${s.id}">${s.title}</h2>${body}`}).join("");
+  document.getElementById("form").scrollTop=pos;
+}
+// --- PDF ---
+let bytes=null,font,bold;
+const fmt=(f,v)=>{v=(v||"").trim();if(f.type==="date"&&/^\d{4}-\d{2}-\d{2}$/.test(v)){const[a,m,d]=v.split("-");return`${d}/${m}/${a}`}return v};
+const clean=s=>s.replace(/[^\x20-\x7e\xa0-\xff€]/g,"");
+async function build(){
+  const{PDFDocument,StandardFonts,rgb}=PDFLib;
+  if(!bytes){const rs=await fetch("plantilla.pdf");if(!rs.ok)throw new Error("no se pudo cargar la plantilla");bytes=new Uint8Array(await rs.arrayBuffer())}
+  const doc=await PDFDocument.load(bytes);
+  const pg=doc.getPages()[0];
+  const fn=await doc.embedFont(StandardFonts.Helvetica),fb=await doc.embedFont(StandardFonts.HelveticaBold);
+  const col=rgb(.05,.08,.35);
+  for(const f of ALL){
+    const v=D[f.k];if(!v)continue;
+    if(f.t==="t"){
+      let s=clean(fmt(f,v));if(!s)continue;let sz=8;
+      while(sz>5&&fn.widthOfTextAtSize(s,sz)>f.w)sz-=.25;
+      while(s.length>1&&fn.widthOfTextAtSize(s,sz)>f.w)s=s.slice(0,-1);
+      pg.drawText(s,{x:f.x,y:H-f.y,size:sz,font:fn,color:col});
+    }else{
+      const o=f.opts.find(o=>o[0]===v);if(!o)continue;
+      const[,x,top,size]=o,sz=size*.55,w=fb.widthOfTextAtSize("X",sz);
+      pg.drawText("X",{x:x+size*.31-w/2,y:H-(top+size*.5)-sz*.36,size:sz,font:fb,color:col});
+    }
+  }
+  return doc.save();
+}
+let url=null,timer=null;
+const msg=t=>{document.getElementById("msg").textContent=t};
+async function preview(){
+  try{const b=await build();const pdf=await pdfjsLib.getDocument({data:b}).promise;const pg=await pdf.getPage(1);
+    const box=document.getElementById("pv"),cw=Math.min(box.clientWidth-24,900)||600,vp0=pg.getViewport({scale:1}),sc=cw/vp0.width*(window.devicePixelRatio||1)*1.5,vp=pg.getViewport({scale:sc});
+    const cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
+    box.replaceChildren(cv);pdf.destroy();msg("Vista previa actualizada.")}
+  catch(e){msg("Error al generar el PDF: "+e.message)}
+}
+let dlP=null;
+const getDl=()=>{if(!dlP)dlP=window.claude&&window.claude.use?window.claude.use("downloads").catch(()=>null):Promise.resolve(null);return dlP};
+getDl();
+async function saveFile(name,blob,ok){
+  const dl=await getDl();
+  if(dl){try{await dl.save({filename:name,data:blob});msg(ok||"Descargado: "+name)}catch(e){msg(e&&e.code==="declined"?"Descarga cancelada.":"No se pudo descargar: "+(e&&e.message||"error"))}return}
+  if(window.claude){msg("La descarga no está disponible en esta vista. Abre la página en claude.ai desde el navegador.");return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg(ok||"Descargado: "+name);
+}
+const later=()=>{clearTimeout(timer);timer=setTimeout(preview,700)};
+const fname=()=>{const n=[D.p0_nombre,D.p0_ap1,D.p0_ap2].filter(Boolean).join(" ").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w]+/g,"_").replace(/^_|_$/g,"");return`Caratula_${n||"cliente"}.pdf`};
+// --- Eventos ---
+const F=document.getElementById("fields");
+F.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;D[k]=e.target.value;save();later()});
+F.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.tab){tab[b.dataset.tab]=+b.dataset.i;draw();return}
+  const k=b.dataset.k;if(!k)return;D[k]=D[k]===b.dataset.v?"":b.dataset.v;save();
+  b.parentNode.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",D[k]===c.dataset.v));later();
+});
+document.getElementById("dl").addEventListener("click",async()=>{
+  let b;try{b=await build()}catch(e){msg("No se pudo generar: "+e.message);return}
+  await saveFile(fname(),new Blob([b],{type:"application/pdf"}));
+});
+document.getElementById("nuevo").addEventListener("click",()=>{if(Object.values(D).some(Boolean)&&!document.getElementById("nuevo").dataset.ok){document.getElementById("nuevo").dataset.ok=1;document.getElementById("nuevo").textContent="¿Seguro? Pulsa otra vez";setTimeout(()=>{delete document.getElementById("nuevo").dataset.ok;document.getElementById("nuevo").textContent="Nuevo cliente"},3000);return}
+  const keep={colab:D.colab,colabNom:D.colabNom,contacto:D.contacto,contactoTel:D.contactoTel};D={};for(const k in keep)if(keep[k])D[k]=keep[k];
+  const t=new Date();D.fecha=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
+  CUR=null;saveCL();list();save();delete document.getElementById("nuevo").dataset.ok;document.getElementById("nuevo").textContent="Nuevo cliente";draw();preview();msg("Formulario vacío (se mantienen los datos del colaborador).")});
+document.getElementById("ej").addEventListener("click",()=>{
+  D={fecha:"2026-12-15",colab:"Asesoría Ejemplo",colabNom:"Marta Ruiz",contacto:"Jordi Puig",contactoTel:"600 555 010",destOp:"1ª Vivienda",valor:"250.000 €",importe:"240.000 €",plazo:"360",indice:"Euríbor",dif:"0,85 %",comision:"0 %",plazoFijo:"12 m",cvHipoteca:"Sí",doble:"No",
+  p0_nombre:"Laura",p0_ap1:"Martínez",p0_ap2:"Soler",p0_nif:"12345678Z",p0_fnac:"1988-04-23",p0_lnac:"Barcelona",p0_nacion:"Española",p0_dom:"C/ Mallorca 245, 3º 2ª",p0_cp:"08008 Barcelona",p0_anios:"6",p0_tel:"600 555 123",p0_ecivil:"Casada",p0_reg:"Separación de bienes",p0_hijos:"1",p0_adultos:"0",
+  p1_rol:"Segundo titular",p1_nombre:"Pau",p1_ap1:"Ferrer",p1_ap2:"Vidal",p1_nif:"87654321X",p1_fnac:"1986-09-02",p1_lnac:"Girona",p1_nacion:"Española",p1_dom:"C/ Mallorca 245, 3º 2ª",p1_cp:"08008 Barcelona",p1_anios:"6",p1_tel:"600 555 456",p1_ecivil:"Casado",p1_reg:"Separación de bienes",p1_hijos:"1",p1_adultos:"0",p1_rel:"Cónyuge",
+  p0_tt:"Fijo",p0_antig:"5 años",p0_activ:"Consultoría",p0_puesto:"Técnica",p0_empresa:"Consultores BCN, S.L.",p0_edom:"Av. Diagonal 400",p0_ecp:"08037 Barcelona",p0_eprov:"Barcelona",p0_epais:"España",
+  p1_tt:"Autónomo",p1_antig:"8 años",p1_activ:"Diseño gráfico",p1_puesto:"Titular",p1_empresa:"Pau Ferrer Disseny",p1_edom:"C/ Girona 12",p1_ecp:"08010 Barcelona",p1_eprov:"Barcelona",p1_epais:"España",
+  p0_ingFijos:"2.400 €",p0_pCred:"180 €",p0_pAlq:"950 €",p0_resAct:"Alquiler",p1_ingFijos:"2.100 €",p1_ingVar:"300 €",p1_resAct:"Alquiler",
+  iDest:"Propio",entregada:"25.000",iTipo:"Piso",iEstado:"Usado",supEdif:"85",anioC:"1975",vendedor:"Josep Soler Mas",vendTel:"600 555 789",registro:"Barcelona nº 5",regProv:"5 - Barcelona",tomo:"1234",libro:"567",folio:"89",finca:"12345"};
+  CUR=null;saveCL();list();save();draw();preview();msg("Datos de ejemplo cargados (inventados).")});
+// --- Clientes guardados ---
+const $=id=>document.getElementById(id);
+const cname=d=>[d.p0_nombre,d.p0_ap1,d.p0_ap2].filter(Boolean).join(" ")||"Sin nombre";
+const when=t=>{const d=new Date(t),p=n=>String(n).padStart(2,"0");return`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function list(){
+  const q=norm($("csearch").value.trim());
+  const all=Object.values(CL).sort((a,b)=>b.upd-a.upd);
+  const rows=all.filter(c=>!q||norm([cname(c.data),c.data.p0_nif,c.data.p0_tel,c.data.p1_nombre,c.data.p1_ap1,c.data.p1_nif].join(" ")).includes(q));
+  $("ccount").textContent=all.length?`(${all.length})`:"";
+  $("cur").textContent=CUR&&CL[CUR]?`Abierto: ${cname(CL[CUR].data)} · los cambios se guardan solos`:"Cliente actual sin guardar.";
+  $("csave").textContent=CUR&&CL[CUR]?"Guardar como cliente nuevo":"Guardar cliente";
+  $("clist").innerHTML=rows.length?rows.map(c=>{const d=c.data,sub=[d.p0_nif,d.p1_nombre?"con "+[d.p1_nombre,d.p1_ap1].filter(Boolean).join(" "):"",d.importe?"importe "+d.importe:"","modificado "+when(c.upd)].filter(Boolean).join(" · ");
+    return`<li class="crow${c.id===CUR?" on":""}"><div><b>${esc(cname(d))}</b><span>${esc(sub)}</span></div><button type="button" data-load="${esc(c.id)}"${c.id===CUR?" disabled":""}>${c.id===CUR?"Abierto":"Cargar"}</button><button type="button" class="sec del" data-del="${esc(c.id)}">Borrar</button></li>`}).join("")
+    :`<li class="crow"><span>${all.length?"Ningún cliente coincide con la búsqueda.":"Aún no hay clientes guardados. Rellena los datos y pulsa «Guardar cliente»."}</span></li>`;
+}
+$("csave").addEventListener("click",()=>{
+  if(!Object.keys(D).some(k=>D[k]&&k.startsWith("p0_"))){msg("Rellena al menos los datos del primer titular antes de guardar.");return}
+  const id="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  CL[id]={id,upd:Date.now(),data:{...D}};CUR=id;saveCL();list();msg("Cliente guardado: "+cname(D));
+});
+$("csearch").addEventListener("input",list);
+$("clist").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.load){const c=CL[b.dataset.load];if(!c)return;CUR=c.id;D={...c.data};tab={"s-pers":0,"s-emp":0,"s-eco":0};
+    try{localStorage.setItem(LS,JSON.stringify(D))}catch(err){}saveCL();list();draw();preview();msg("Cliente cargado: "+cname(D));return}
+  if(b.dataset.del){const id=b.dataset.del;
+    if(!b.dataset.ok){b.dataset.ok=1;b.textContent="¿Seguro?";setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent="Borrar"}},3000);return}
+    const n=cname(CL[id].data);delete CL[id];if(CUR===id)CUR=null;saveCL();list();msg("Cliente borrado: "+n)}
+});
+$("cexp").addEventListener("click",()=>{
+  const n=Object.keys(CL).length;if(!n){msg("No hay clientes guardados que exportar.");return}
+  const t=new Date(),p=x=>String(x).padStart(2,"0");
+  saveFile(`Clientes_caratula_${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}.json`,new Blob([JSON.stringify({app:"caratula",v:1,clientes:Object.values(CL)},null,1)],{type:"application/json"}),`Copia exportada con ${n} clientes.`);
+});
+$("cimp").addEventListener("click",()=>$("cfile").click());
+$("cfile").addEventListener("change",async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:j.clientes;if(!Array.isArray(arr))throw new Error("el archivo no es una copia de esta app");
+    let nu=0,ac=0;
+    for(const c of arr){if(!c||typeof c.data!=="object"||!c.id)continue;const data={};for(const k in c.data)if(typeof c.data[k]==="string")data[k]=c.data[k];
+      const id=String(c.id),upd=+c.upd||Date.now();if(!CL[id]){CL[id]={id,upd,data};nu++}else if(upd>CL[id].upd){CL[id]={id,upd,data};ac++}}
+    saveCL();list();msg(`Importado: ${nu} clientes nuevos${ac?`, ${ac} actualizados`:""}.`)}
+  catch(err){msg("No se pudo importar: "+err.message)}
+});
+list();
+draw();preview();
+let rw=0;const ro=new ResizeObserver(()=>{const w=document.getElementById("pv").clientWidth;if(Math.abs(w-rw)>40){rw=w;later()}});ro.observe(document.getElementById("pv"));
+}
+</script>
+</body>
+</html>
