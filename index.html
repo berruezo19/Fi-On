@@ -96,6 +96,22 @@ input:focus,textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0
 #pv canvas{border-radius:4px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
 #msg{background:rgba(0,0,0,.25);color:#fff}
 @media(max-width:1000px){.wrap{height:auto}}
+
+/* Fondo blanco + cuadros azul fuerte */
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#1b1640;--mut:#5d5a7a;--line:#d9d6f0;--head:#10069f}
+.form,nav{background:#fff}
+.txt,.cli{background:#10069f;border:0;border-radius:16px;color:#fff;box-shadow:0 10px 28px rgba(16,6,159,.18)}
+.txt summary,.cli summary{color:#f1c400}
+.txt .note,.cli .note,#cur,.cli summary small,#tres,.crow span{color:rgba(255,255,255,.8)}
+#tres b{color:#f1c400}
+.txt textarea,.cbar input[type=search]{background:#fff;color:#1b1640;border-color:transparent}
+#tparse,#csave,.crow button:not(.sec){background:#f1c400;color:#10069f;font-weight:700}
+.cbar button.sec,.crow button.sec{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+#clist,.crow{border-color:rgba(255,255,255,.2)}
+.crow b{color:#fff}
+.crow.on{background:rgba(255,255,255,.12)}
+.crow button[disabled]{opacity:.85;background:#fff;color:#10069f}
+h2{color:#f1c400}
 </style>
 </head>
 <body>
